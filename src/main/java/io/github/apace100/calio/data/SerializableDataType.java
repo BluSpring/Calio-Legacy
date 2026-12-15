@@ -11,7 +11,7 @@ import io.github.apace100.calio.mixin.WeightedListEntryAccessor;
 import io.github.apace100.calio.util.ArgumentWrapper;
 import io.github.apace100.calio.util.TagLike;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Registry;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -32,7 +32,7 @@ public class SerializableDataType<T> {
     private final Class<T> dataClass;
     private final BiConsumer<RegistryFriendlyByteBuf, T> send;
     private final Function<RegistryFriendlyByteBuf, T> receive;
-    private final BiFunction<JsonElement, HolderLookup.Provider, T> read;
+    private final BiFunction<JsonElement, HolderGetter.Provider, T> read;
 
     public SerializableDataType(Class<T> dataClass,
                                 BiConsumer<RegistryFriendlyByteBuf, T> send,
@@ -44,7 +44,7 @@ public class SerializableDataType<T> {
     public SerializableDataType(Class<T> dataClass,
                                 BiConsumer<RegistryFriendlyByteBuf, T> send,
                                 Function<RegistryFriendlyByteBuf, T> receive,
-                                BiFunction<JsonElement, HolderLookup.Provider, T> read) {
+                                BiFunction<JsonElement, HolderGetter.Provider, T> read) {
         this.dataClass = dataClass;
         this.send = send;
         this.receive = receive;
@@ -63,7 +63,7 @@ public class SerializableDataType<T> {
         return receive.apply(buffer);
     }
 
-    public T read(JsonElement jsonElement, HolderLookup.Provider provider) {
+    public T read(JsonElement jsonElement, HolderGetter.Provider provider) {
         return read.apply(jsonElement, provider);
     }
 
@@ -237,9 +237,9 @@ public class SerializableDataType<T> {
             (json, provider) -> toInstance.apply(data.read(json.getAsJsonObject(), provider)));
     }
 
-    public static <T> SerializableDataType<T> compound(Class<T> dataClass, SerializableData data, Function<SerializableData.Instance, T> toInstance, TriFunction<SerializableData, HolderLookup.Provider, T, SerializableData.Instance> toData) {
+    public static <T> SerializableDataType<T> compound(Class<T> dataClass, SerializableData data, Function<SerializableData.Instance, T> toInstance, TriFunction<SerializableData, HolderGetter.Provider, T, SerializableData.Instance> toData) {
         return new SerializableDataType<>(dataClass,
-            (buf, t) -> data.write(buf, toData.apply(data, buf.registryAccess(), t)),
+            (buf, t) -> data.write(buf, toData.apply(data, buf.registries(), t)),
             (buf) -> toInstance.apply(data.read(buf)),
             (json, provider) -> toInstance.apply(data.read(json.getAsJsonObject(), provider)));
     }

@@ -3,7 +3,7 @@ package io.github.apace100.calio.data;
 import com.google.common.collect.ImmutableSet;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -74,7 +74,7 @@ public class SerializableData {
         return instance;
     }
 
-    public Instance read(JsonObject jsonObject, HolderLookup.Provider provider) {
+    public Instance read(JsonObject jsonObject, HolderGetter.Provider provider) {
         Instance instance = new Instance();
         dataFields.forEach((name, field) -> {
             try {

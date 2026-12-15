@@ -1,7 +1,7 @@
 package io.github.apace100.calio.util;
 
 import com.google.gson.JsonObject;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -9,7 +9,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
 public interface IngredientValue {
-    HolderSet<Item> getItems(HolderLookup.Provider provider);
+    HolderSet<Item> getItems(HolderGetter.Provider provider);
     JsonObject serialize();
 
     class TagValue implements IngredientValue {
@@ -20,7 +20,7 @@ public interface IngredientValue {
         }
 
         @Override
-        public HolderSet<Item> getItems(HolderLookup.Provider provider) {
+        public HolderSet<Item> getItems(HolderGetter.Provider provider) {
             return provider.lookupOrThrow(Registries.ITEM).getOrThrow(tag);
         }
 
@@ -41,7 +41,7 @@ public interface IngredientValue {
         }
 
         @Override
-        public HolderSet<Item> getItems(HolderLookup.Provider provider) {
+        public HolderSet<Item> getItems(HolderGetter.Provider provider) {
             return HolderSet.direct(BuiltInRegistries.ITEM.wrapAsHolder(item));
         }
 

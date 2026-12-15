@@ -562,7 +562,7 @@ public final class SerializableDataTypes {
                 effects.add(new ApplyStatusEffectsConsumeEffect(sec.statusEffectInstance, sec.chance));
             }));
             patch.set(DataComponents.FOOD, builder.build());
-            patch.set(DataComponents.CONSUMABLE, new Consumable(consumeSeconds, ItemUseAnimation.EAT, SoundEvents.GENERIC_EAT, true, effects));
+            patch.set(DataComponents.CONSUMABLE, new Consumable(consumeSeconds, ItemUseAnimation.EAT, Optional.of(SoundEvents.GENERIC_EAT), true, effects));
 
             return patch.build();
         },
