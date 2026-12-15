@@ -13,8 +13,7 @@
     ],
     "client": [
         "CustomNonItalicNameMixin$ModifyItalicDisplayHud",
-        "CustomNonItalicNameMixin$ModifyItalicDisplayItem",
-        "HandledScreenFocusedSlotAccessor"
+        "CustomNonItalicNameMixin$ModifyItalicDisplayItem"
     ],
     "injectors": {
         "defaultRequire": 1
